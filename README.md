@@ -1,9 +1,8 @@
 # Witchery NEI Rituals
+Don't you hate books? i do. So Why we take out the kettle, crucible and so on from the books, but the rituals still on them? not Anymore.
 
 NEI pages for the circle rituals of [Witchery](https://www.curseforge.com/minecraft/mc-mods/witchery) on Minecraft
-1.7.10. Witchery already shows its kettle, cauldron, distillery, oven and spinning wheel recipes in NEI, and this mod
-adds the rituals that were only in the Book of Circle Magic.
-
+1.7.10.
 ## Features
 
 - A **Witchery Rituals** tab that lists every ritual. Click the circle on any page to open it.
@@ -25,7 +24,7 @@ The config file is `config/witcheryneirituals.cfg`.
 
 ## Hard Dependencies
 
-- [GTNHLib](https://github.com/GTNewHorizons/GTNHLib)
+- [GTNHLib](https://github.com/GTNewHorizons/GTNHLib) (NOT THAT HARD BUT SHHH)
 - [NotEnoughItems (GTNH version)](https://github.com/GTNewHorizons/NotEnoughItems)
 - [Witchery](https://www.curseforge.com/minecraft/mc-mods/witchery) 0.24.1
 
