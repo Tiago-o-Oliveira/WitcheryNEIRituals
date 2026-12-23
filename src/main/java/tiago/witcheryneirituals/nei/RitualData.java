@@ -1,4 +1,4 @@
-package witcheryneirituals;
+package tiago.witcheryneirituals.nei;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
@@ -23,6 +23,8 @@ import com.emoniph.witchery.ritual.SacrificeOptionalItem;
 import com.emoniph.witchery.ritual.SacrificePower;
 import com.emoniph.witchery.ritual.rites.RiteSummonCreature;
 import com.emoniph.witchery.ritual.rites.RiteSummonItem;
+
+import tiago.witcheryneirituals.WitcheryNEIRituals;
 
 /**
  * Everything the NEI pages show about Witchery's rituals, read once from Witchery's ritual registry. Witchery keeps
@@ -104,7 +106,8 @@ public final class RitualData {
 
     private static List<Ritual> load() {
         List<Ritual> out = new ArrayList<>();
-        for (RiteRegistry.Ritual r : RiteRegistry.instance().getSortedRituals()) {
+        for (RiteRegistry.Ritual r : RiteRegistry.instance()
+            .getSortedRituals()) {
             try {
                 out.add(read(r));
             } catch (Throwable t) {
@@ -127,8 +130,11 @@ public final class RitualData {
                 Integer ritual = get(Circle.class, c, "numRitualGlyphs");
                 Integer other = get(Circle.class, c, "numOtherwhereGlyphs");
                 Integer infernal = get(Circle.class, c, "numInfernalGlyphs");
-                out.circles.add(new CircleInfo(ritual == null ? 0 : ritual, other == null ? 0 : other,
-                    infernal == null ? 0 : infernal));
+                out.circles.add(
+                    new CircleInfo(
+                        ritual == null ? 0 : ritual,
+                        other == null ? 0 : other,
+                        infernal == null ? 0 : infernal));
             }
         }
         out.usesChargedAttunedStone = r.isConsumeAttunedStoneCharged();

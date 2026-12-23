@@ -1,35 +1,40 @@
-package witcheryneirituals;
+package tiago.witcheryneirituals;
 
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraftforge.common.config.Configuration;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+import com.gtnewhorizon.gtnhlib.config.ConfigException;
+import com.gtnewhorizon.gtnhlib.config.ConfigurationManager;
 
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLInterModComms;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import tiago.witcheryneirituals.config.RitualsConfig;
+import tiago.witcheryneirituals.nei.RitualHandler;
 
 /** NEI pages for Witchery's rituals. Client-side only: servers don't need it. */
-@Mod(modid = WitcheryNEIRituals.MOD_ID, name = "Witchery NEI Rituals", version = Tags.VERSION,
-    acceptedMinecraftVersions = "[1.7.10]", acceptableRemoteVersions = "*",
-    dependencies = "required-after:witchery;required-after:NotEnoughItems")
+@Mod(
+    modid = WitcheryNEIRituals.MODID,
+    name = "Witchery NEI Rituals",
+    version = Tags.VERSION,
+    acceptedMinecraftVersions = "[1.7.10]",
+    acceptableRemoteVersions = "*",
+    dependencies = "required-after:gtnhlib@[0.11.23,);required-after:witchery;required-after:NotEnoughItems;")
 public class WitcheryNEIRituals {
 
-    public static final String MOD_ID = "witcheryneirituals";
-    public static final Logger LOG = LogManager.getLogger(MOD_ID);
-
-    /** Also list the rituals the book leaves out (the portable and expensive variants). */
-    public static boolean showHidden = false;
+    public static final String MODID = "witcheryneirituals";
+    public static final Logger LOG = LogManager.getLogger(MODID);
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
-        Configuration c = new Configuration(event.getSuggestedConfigurationFile());
-        c.load();
-        showHidden = c.getBoolean("showHiddenRituals", "general", showHidden,
-            "Also show the rituals the Book of Circle Magic doesn't list (portable and other variants).");
-        if (c.hasChanged()) c.save();
+        try {
+            ConfigurationManager.registerConfig(RitualsConfig.class);
+        } catch (ConfigException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Mod.EventHandler

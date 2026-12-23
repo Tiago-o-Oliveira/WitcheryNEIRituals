@@ -1,16 +1,21 @@
-[
 {
-  "modid": "${modId}",
-  "name": "${modName}",
-  "description": "NEI pages for Witchery's rituals: look up an item to see the rituals that use it, with their circles, sacrifices, altar power and conditions.",
-  "version": "${modVersion}",
-  "mcversion": "${minecraftVersion}",
-  "url": "",
-  "authorList": ["Claude (Anthropic)"],
-  "credits": "Witchery by Emoniph. Written by Claude (Anthropic) for Tiago Oliveira's modpack.",
-  "requiredMods": ["witchery", "NotEnoughItems"],
-  "dependencies": [],
-  "dependants": [],
-  "useDependencyInformation": false
+	"modListVersion": 2,
+	"modList": [{
+		"modid": "${modId}",
+		"name": "${modName}",
+		"description": "NEI pages for Witchery's circle rituals: circles, items, sacrifices, altar power and conditions.",
+		"version": "${modVersion}",
+		"mcversion": "${minecraftVersion}",
+		"url": "https://github.com/Tiago-o-Oliveira/WitcheryNEIRituals",
+		"updateUrl": "",
+		"authorList": ["Tiago-o-Oliveira"],
+		"credits": "Witchery by Emoniph.",
+		"logoFile": "",
+		"screenshots": [],
+		"parent": "",
+		"requiredMods": [],
+		"dependencies": [],
+		"dependants": [],
+		"useDependencyInformation": false
+	}]
 }
-]
