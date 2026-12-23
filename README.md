@@ -1,35 +1,39 @@
 # Witchery NEI Rituals
 
-NEI pages for [Witchery](https://www.curseforge.com/minecraft/mc-mods/witchery)'s rituals, for Minecraft 1.7.10 with
-the GTNH build of NEI. Witchery already shows its kettle, cauldron, distillery, oven and spinning wheel recipes in NEI;
-this adds the circle rituals.
+NEI pages for the circle rituals of [Witchery](https://www.curseforge.com/minecraft/mc-mods/witchery) on Minecraft
+1.7.10. Witchery already shows its kettle, cauldron, distillery, oven and spinning wheel recipes in NEI, and this mod
+adds the rituals that were only in the Book of Circle Magic.
 
-Written by Claude (Anthropic) for Tiago Oliveira's modpack.
+## Features
 
-## What it shows
-- **Usage (U)** on an item: every ritual that consumes it (spirit dust, mandrake root, a charged attuned stone...).
-- **Usage on a chalk:** every ritual whose circles use that chalk. Usage on the golden chalk (heart glyph): all
-  rituals.
-- **Recipe (R)** on an item a ritual creates (Rite of Summoning items and the like).
-- A **Witchery Rituals** tab listing every ritual; click a circle to open it.
+- A **Witchery Rituals** tab that lists every ritual. Click the circle on any page to open it.
+- **Usage** on an item shows every ritual that consumes it.
+- **Usage** on a chalk shows every ritual whose circles use that chalk. The golden chalk shows all rituals.
+- **Recipe** on an item shows the ritual that creates it.
+- Each page draws the circles with the book's own artwork, and lists the items to drop in, the creatures to sacrifice,
+the altar power, the creature summoned, the conditions (night, rain, Overworld and others) and the book's description.
+- Optional items have their own row and are marked in their tooltip.
+- Rituals are read from Witchery's own registry, so the pages show what is really registered in game.
+- Client side only. Servers don't need it.
+- English and Brazilian Portuguese translations.
 
-Each page has:
-- the circles, drawn with the Book of Circle Magic's own artwork (small, medium and large; white, purple or red), and
-  the heart glyph in the middle;
-- the items to drop in the circle (optional items on a row of their own, marked in their tooltip);
-- creatures to sacrifice, altar power, the creature summoned, and conditions (night, day, rain, storm, Overworld,
-  erases the circle);
-- the book's description of the ritual.
+## Configuration
 
-## Config
-`showHiddenRituals` (default false): also list the rituals the book leaves out (portable and other variants).
+The config file is `config/witcheryneirituals.cfg`.
 
-## Requirements
-Forge 1.7.10, Witchery 0.24.1, NotEnoughItems (GTNH). Client side; servers don't need it.
+- **showHiddenRituals**: also list the rituals the book leaves out, like the portable variants. Off by default.
 
-## Building
-`./gradlew build` (Java 21 to run Gradle; the mod targets Java 8). Witchery is compiled against from CurseForge (via
-Curse Maven) and never included in the jar.
+## Hard Dependencies
 
-## License
-MIT. Witchery is by Emoniph and is not part of this project.
+- [GTNHLib](https://github.com/GTNewHorizons/GTNHLib)
+- [NotEnoughItems (GTNH version)](https://github.com/GTNewHorizons/NotEnoughItems)
+- [Witchery](https://www.curseforge.com/minecraft/mc-mods/witchery) 0.24.1
+
+## Credits
+
+- Witchery by Emoniph. It is not part of this project and none of its files are included.
+- Build system by [GTNewHorizons](https://github.com/GTNewHorizons)
+
+### AI Disclosure
+The code is written with the help of Claude, an AI by Anthropic, and is reviewed and tested by a human. The mod
+contains no AI-generated art.

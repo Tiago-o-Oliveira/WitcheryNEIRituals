@@ -1,4 +1,4 @@
-package witcheryneirituals;
+package tiago.witcheryneirituals.nei;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +21,7 @@ import com.emoniph.witchery.ritual.RitualTraits;
 import codechicken.nei.NEIServerUtils;
 import codechicken.nei.PositionedStack;
 import codechicken.nei.recipe.TemplateRecipeHandler;
+import tiago.witcheryneirituals.config.RitualsConfig;
 
 /**
  * One page per Witchery ritual: the circles drawn like the Book of Circle Magic draws them, the items to drop in the
@@ -38,7 +39,9 @@ public class RitualHandler extends TemplateRecipeHandler {
         String[] sizes = { "small", "medium", "large" };
         for (int c = 0; c < 3; c++) {
             for (int s = 0; s < 3; s++) {
-                CIRCLES[c][s] = new ResourceLocation("witchery", "textures/gui/circle_" + colors[c] + "_" + sizes[s] + ".png");
+                CIRCLES[c][s] = new ResourceLocation(
+                    "witchery",
+                    "textures/gui/circle_" + colors[c] + "_" + sizes[s] + ".png");
             }
         }
     }
@@ -65,13 +68,15 @@ public class RitualHandler extends TemplateRecipeHandler {
             if (ritual.usesChargedAttunedStone) required.add(generic(11));
             if (ritual.usesNecroStone) required.add(generic(64));
             for (ItemStack s : required) {
-                ingredients.add(new PositionedStack(s, ITEMS_X + 1 + (i % ITEMS_COLUMNS) * 18, 12 + (i / ITEMS_COLUMNS) * 18));
+                ingredients
+                    .add(new PositionedStack(s, ITEMS_X + 1 + (i % ITEMS_COLUMNS) * 18, 12 + (i / ITEMS_COLUMNS) * 18));
                 i++;
             }
             // optional items get a row of their own
             if (!ritual.optionalItems.isEmpty() && i % ITEMS_COLUMNS != 0) i += ITEMS_COLUMNS - i % ITEMS_COLUMNS;
             for (ItemStack s : ritual.optionalItems) {
-                ingredients.add(new PositionedStack(s, ITEMS_X + 1 + (i % ITEMS_COLUMNS) * 18, 12 + (i / ITEMS_COLUMNS) * 18));
+                ingredients
+                    .add(new PositionedStack(s, ITEMS_X + 1 + (i % ITEMS_COLUMNS) * 18, 12 + (i / ITEMS_COLUMNS) * 18));
                 i++;
             }
             slots = i;
@@ -118,7 +123,7 @@ public class RitualHandler extends TemplateRecipeHandler {
     // ------------------------------------------------------------------------------------------------------------
 
     private static boolean visible(RitualData.Ritual r) {
-        return r.inBook || WitcheryNEIRituals.showHidden;
+        return r.inBook || RitualsConfig.showHiddenRituals;
     }
 
     @Override
@@ -145,7 +150,8 @@ public class RitualHandler extends TemplateRecipeHandler {
         boolean heart = Witchery.Items.CHALK_GOLDEN != null && ingredient.getItem() == Witchery.Items.CHALK_GOLDEN;
         for (RitualData.Ritual r : RitualData.all()) {
             if (!visible(r)) continue;
-            if (heart || (chalk >= 0 && r.usesColor(chalk)) || consumes(r, ingredient)) arecipes.add(new CachedRitual(r));
+            if (heart || (chalk >= 0 && r.usesColor(chalk)) || consumes(r, ingredient))
+                arecipes.add(new CachedRitual(r));
         }
     }
 
@@ -210,13 +216,15 @@ public class RitualHandler extends TemplateRecipeHandler {
         List<RitualData.CircleInfo> circles = new ArrayList<>(c.ritual.circles);
         circles.sort((a, b) -> b.size() - a.size());
         for (RitualData.CircleInfo ci : circles) {
-            mc.getTextureManager().bindTexture(CIRCLES[ci.color()][ci.size()]);
+            mc.getTextureManager()
+                .bindTexture(CIRCLES[ci.color()][ci.size()]);
             drawScaled(0, 12, CIRCLE_SIZE, 84);
         }
         GL11.glDisable(GL11.GL_BLEND);
 
         // slots
-        mc.getTextureManager().bindTexture(SLOT);
+        mc.getTextureManager()
+            .bindTexture(SLOT);
         for (PositionedStack p : c.ingredients) drawSlot(p.relx - 1, p.rely - 1);
         if (c.ingredients.isEmpty()) drawSlot(ITEMS_X, 11);
         if (c.result != null) drawSlot(c.result.relx - 1, c.result.rely - 1);
@@ -265,7 +273,10 @@ public class RitualHandler extends TemplateRecipeHandler {
         for (String creature : r.creatures) lines.add(tr("sacrifice", creature));
         if (r.power > 0) lines.add(tr("power", Math.round(r.power)));
         if (r.summons != null) lines.add(tr("summons", r.summons));
-        for (RitualTraits t : r.traits) lines.add(EnumChatFormatting.DARK_RED + tr("trait." + t.name().toLowerCase()));
+        for (RitualTraits t : r.traits) lines.add(
+            EnumChatFormatting.DARK_RED + tr(
+                "trait." + t.name()
+                    .toLowerCase()));
         if (!r.optionalItems.isEmpty()) lines.add(EnumChatFormatting.GRAY + tr("optional"));
         if (!r.inBook) lines.add(EnumChatFormatting.GRAY + tr("hidden"));
 

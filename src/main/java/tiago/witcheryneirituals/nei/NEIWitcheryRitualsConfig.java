@@ -1,4 +1,4 @@
-package witcheryneirituals;
+package tiago.witcheryneirituals.nei;
 
 import net.minecraft.item.ItemStack;
 
@@ -6,6 +6,7 @@ import com.emoniph.witchery.Witchery;
 
 import codechicken.nei.api.API;
 import codechicken.nei.api.IConfigureNEI;
+import tiago.witcheryneirituals.Tags;
 
 /** Found by NEI by its name (NEI...Config). */
 public class NEIWitcheryRitualsConfig implements IConfigureNEI {
